@@ -10,7 +10,7 @@ Phase 1 (core data + web) merged and deployed 2026-10-11 (PR a-tsygankov/feedme2
 |---|---|---|
 | Worker | `feedme2-api` → https://feedme2-api.atsyg-feedme.workers.dev | deployed by `.github/workflows/deploy.yml` on push to main |
 | Pages | `feedme2-webapp` → https://feedme2-webapp.pages.dev | per-branch previews `<branch>.feedme2-webapp.pages.dev` |
-| D1 | `feedme2-db` (`26f85bd9-ebb1-4bd3-9798-8cbd420481e3`) | migrations via `wrangler d1 migrations apply`; `0001`, `0002_devices_pairings.sql` and `0003_login_qr_tokens.sql` (Phase 5a, applied by the PR #5 merge's deploy) are applied remotely |
+| D1 | `feedme2-db` (`26f85bd9-ebb1-4bd3-9798-8cbd420481e3`) | migrations via `wrangler d1 migrations apply`; `0001`, `0002_devices_pairings.sql` and `0003_login_qr_tokens.sql` (Phase 5a, applied by the PR #5 merge's deploy) are applied remotely. **Shared since 2026-12-20:** also holds wyrd (`wyrd_*`), moviecheck (`moviecheck_*`), the original feedme (`feedme1_*`) and howler (`howler_*`), each with its own migrations table (`<prefix>d1_migrations`), to stay under the free plan's 10-database limit. feedme2 keeps the unprefixed names and `d1_migrations`. |
 | R2 | `feedme2-firmware` | OTA binaries (Phase 3) |
 | GitHub secrets | `CLOUDFLARE_API_KEY`, `CLOUDFLARE_ACCOUNT_ID`, `WOKWI_CLI_TOKEN` | set with `scripts/setup-secrets.local.ps1 -GitHub` |
 | Worker secrets | `AUTH_SECRET` | set in production during Phase 0 provisioning (2026-09-21) with `scripts/setup-secrets.local.ps1 -Cloudflare`; Phase 1 signs every token with it (must be at least 32 characters). Phase 2a also signs the 365-day device tokens with it: **rotating `AUTH_SECRET` unpairs every device** |
